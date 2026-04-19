@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Nova Task",
+        "description": "Enter the base URL of your Nova Task instance and an API key generated in **Settings → Home Assistant**.",
+        "data": {
+          "api_url": "Nova Task URL",
+          "api_key": "API Key"
+        },
+        "data_description": {
+          "api_url": "e.g. https://nova.example.com — no trailing slash",
+          "api_key": "Generate one in Nova Task → Settings → Home Assistant → API Keys"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Nova Task",
+        "description": "The API key for {host} is no longer valid. Enter a new one.",
+        "data": {
+          "api_key": "New API Key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to Nova Task. Check the URL and try again.",
+      "invalid_auth": "Invalid API key. Generate a new one in Nova Task Settings.",
+      "unknown": "Unexpected error. Check the logs for details."
+    },
+    "abort": {
+      "already_configured": "This Nova Task instance is already configured.",
+      "reauth_successful": "Re-authentication successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nova Task Options",
+        "data": {
+          "update_interval": "Polling interval (minutes)"
+        },
+        "data_description": {
+          "update_interval": "How often HA checks Nova Task for changes. Min: 1, Max: 60."
+        }
+      }
+    }
+  },
+  "entity": {
+    "todo": {
+      "nova_task_list": {
+        "name": "{list_name}"
+      }
+    }
+  }
+}

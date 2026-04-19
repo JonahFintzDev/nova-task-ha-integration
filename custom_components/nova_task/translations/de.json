@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nova Task verbinden",
+        "description": "Gib die Basis-URL deiner Nova-Task-Instanz und einen API-Schlüssel aus **Einstellungen → Home Assistant** ein.",
+        "data": {
+          "api_url": "Nova Task URL",
+          "api_key": "API-Schlüssel"
+        },
+        "data_description": {
+          "api_url": "z. B. https://nova.example.com — kein abschließender Schrägstrich",
+          "api_key": "Erstelle einen in Nova Task → Einstellungen → Home Assistant → API-Schlüssel"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nova Task erneut authentifizieren",
+        "description": "Der API-Schlüssel für {host} ist nicht mehr gültig. Gib einen neuen ein.",
+        "data": {
+          "api_key": "Neuer API-Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zu Nova Task fehlgeschlagen. Überprüfe die URL.",
+      "invalid_auth": "Ungültiger API-Schlüssel. Erstelle einen neuen in den Nova-Task-Einstellungen.",
+      "unknown": "Unerwarteter Fehler. Details findest du in den Logs."
+    },
+    "abort": {
+      "already_configured": "Diese Nova-Task-Instanz ist bereits konfiguriert.",
+      "reauth_successful": "Erneute Authentifizierung erfolgreich."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nova Task Optionen",
+        "data": {
+          "update_interval": "Abrufintervall (Minuten)"
+        },
+        "data_description": {
+          "update_interval": "Wie oft HA Nova Task auf Änderungen prüft. Min: 1, Max: 60."
+        }
+      }
+    }
+  }
+}
