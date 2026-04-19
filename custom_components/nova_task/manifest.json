@@ -3,7 +3,7 @@
   "name": "Nova Task",
   "codeowners": [],
   "config_flow": true,
-  "documentation": "https://github.com/your-repo/nova-task",
+  "documentation": "https://github.com/JonahFintzDev/nova-task-ha-integration",
   "integration_type": "service",
   "iot_class": "local_polling",
   "requirements": [],
