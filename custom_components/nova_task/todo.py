@@ -14,6 +14,7 @@ from homeassistant.components.todo import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.util import dt as dt_util
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -147,10 +148,7 @@ def _task_to_todo_item(task: dict[str, Any]) -> TodoItem:
     )
     due: datetime.date | None = None
     if task.get("dueDate"):
-        try:
-            due = datetime.date.fromisoformat(str(task["dueDate"])[:10])
-        except (ValueError, TypeError):
-            due = None
+        due = _parse_due_calendar_date(str(task["dueDate"]))
 
     return TodoItem(
         uid=task["id"],
@@ -159,6 +157,25 @@ def _task_to_todo_item(task: dict[str, Any]) -> TodoItem:
         due=due,
         description=task.get("description") or None,
     )
+
+
+def _parse_due_calendar_date(due_raw: str) -> datetime.date | None:
+    """Calendar date for display in HA, matching the app's local-day semantics.
+
+    The API stores ISO datetimes; taking the first 10 characters is the UTC date and can
+    disagree with the calendar day shown in the app (e.g. 19 vs 20).
+    """
+    s = due_raw.strip()
+    try:
+        parsed = dt_util.parse_datetime(s)
+        if parsed is not None:
+            return dt_util.as_local(parsed).date()
+    except (ValueError, TypeError, OSError):
+        pass
+    try:
+        return datetime.date.fromisoformat(s[:10])
+    except (ValueError, TypeError):
+        return None
 
 
 def _due_to_iso(due: datetime.date | datetime.datetime | None) -> str | None:
